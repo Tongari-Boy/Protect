@@ -75,5 +75,6 @@ Plugins/**/Intermediate/*
 DerivedDataCache/*
 
 # 3Dモデルなど
-Content/Migration/Assets/*
-Content/Migration/Assets/Models/*
+Content/Assets/
+Content/Assets/Models/
+Content/Assets/Sounds/

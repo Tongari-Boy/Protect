@@ -2,7 +2,9 @@
 
 #include "CoreMinimal.h"
 #include "Enemy/EnemyObject.h"
+
 #include "EnemyObject_Attack.generated.h"
+
 
 /**
  *	弾を発射し、攻撃をしてくる敵。
@@ -18,20 +20,24 @@ class PROTECT_API UEnemyObject_Attack : public UEnemyObject
 public:
 	virtual void Update(float DeltaTime, const FVector& PlayerPos, const FVector& PlayerCameraPos) override;
 	
-	virtual void SetupFire(float InInterVal,float InIntialDelay,float InMaxDistance);
+	virtual void SetupFire(float InInterVal,float InInitialDelay,float InMaxDistance);
+	virtual void SetupAim(bool bAimAtPlayer,FVector FireDirection);
+	virtual FVector GetFireDirection(const FVector& PlayerPos) const override;
+	
+	virtual bool ConsumeFireRequest() override;
 	
 private:
 	// プレイヤーを狙うかどうかの判定(falseで狙わない、trueで狙う)
-	bool isTarget = false;
+	bool bIsAimAtPlayer = true;
 	
 	// 共通
-	FVector Dir = FVector(0.f,0.f,1.f);		// 弾を撃つ方向。初期状態は、上方向。(とりあえあず)
-	float FireInterval = 0.f;		// 
+	float FireInterval = 0.f;		// 発射間隔
 	float FireTimer = 0.f;			// 次に撃つまでの残り時間
+	bool bFireRequested = false;	// 発射要求(GameManager側で処理)
 	
 	// プレイヤーを狙う
-	float MaxFireDistance = 3500.f;	// プレイヤーとのX距離がこれ以下のときのみ発射する。
+	float MaxFireDistance = 10000.f;	// プレイヤーとのX距離がこれ以下のときのみ発射する。
 	
 	// 一定方向
-	
+	FVector FireDir = FVector(-1.f,0.f,0.f); // 発射する方向 
 };

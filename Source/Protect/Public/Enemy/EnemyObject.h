@@ -19,7 +19,11 @@ class PROTECT_API UEnemyObject : public UStageObject
 public:
 	// 初期化処理
 	virtual void Init(const FVector& Pos, float InRadius, int32 Hp);
-	// 更新処理(AIの処理)
+	
+	/**
+	 *	敵のAI処理
+	 *		継承先でそれぞれ作成する
+	 */
 	virtual void Update(float DeltaTime,const FVector& PlayerPos,const FVector& PlayerCameraPos);
 	
 	// 退場後など、画面外に出た後の消してよい状態か
@@ -36,6 +40,12 @@ public:
 	bool bCollidable = true;	// 衝突可能かのフラグ、ボスの本体などはfalse
 	
 	virtual float GetImpactScale() const { return 1.f;}
+	
+	// 弾を撃つ向き(単位ベクトル)。既定はプレイヤーに向ける。敵の種類ごとに上書きする。
+	virtual FVector GetFireDirection(const FVector& PlayerPos) const
+	{
+		return (PlayerPos - Transform.GetLocation()).GetSafeNormal();
+	}
 	
 	// 被弾の点滅要求があれば true を返し、要求を消費する
 	bool ConsumeHitFlash() {const bool b=bHitFlashRequested; bHitFlashRequested=false; return b;}

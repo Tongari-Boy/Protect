@@ -24,6 +24,14 @@ class PROTECT_API UEnemyManager : public UObject
 	
 public:
 	void Init(UWorld* InWorld, const TArray<FEnemyPhase>& InPhases);
+	
+	/**
+	 *	更新処理
+	 *		プレイヤのX座標に応じて、フェーズを開始する
+	 *			(開始済のものは、無視する)
+	 * 
+	 *		敵1体分の更新も行う		
+	 */
 	void Update(float DeltaTime, const FVector& PlayerPos,const FVector& PlayerCameraPos);
 
 	const TArray<UEnemyObject*>& GetActiveEnemies() const { return ActiveObjects; }
@@ -55,7 +63,10 @@ private:
 
 	TWeakObjectPtr<UWorld> World;
 	
-	// 画面外判定
+	/**
+	 *	ワールド座標が画面の外にあるか
+	 *		FOVの変化(加速時)や画面の比率に影響されないよう、実際のカメラ画面座標に変換して判定
+	 */
 	bool IsOffScreen(const FVector& WorldPos) const;
 	
 	// 弾の処理

@@ -1,5 +1,7 @@
 ﻿#include "Enemy/Boss/BossWeakPoint.h"
+
 #include "Enemy/Boss/EnemyObject_Boss.h"
+
 
 void UBossWeakPoint::SetupPart(UEnemyObject_Boss* InParent, const FVector& InLocalOffset)
 {
@@ -12,7 +14,7 @@ void UBossWeakPoint::SetupPart(UEnemyObject_Boss* InParent, const FVector& InLoc
  *		基底のUpdate()は「プレイヤーの背後に回ったら消える」判定を含むので、ここでは呼ばない
  *		(弱点はボス本体に追従する存在で、独自に背後判定をする必要がないため)
  */
-void UBossWeakPoint::Update(float DeltaTime, const FVector& PlayerPos,const FVector& PlayerCameraPos)
+void UBossWeakPoint::Update(const float DeltaTime, const FVector& PlayerPos,const FVector& PlayerCameraPos)
 {
 	if (!bIsActive) return;
 

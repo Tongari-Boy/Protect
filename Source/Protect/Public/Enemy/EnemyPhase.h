@@ -71,6 +71,28 @@ struct FEnemySpawnInfo
 	UPROPERTY(EditAnywhere, Category = "Enemy")
 	int32 Hp = 10;
 	
+	// --- EnemyObject_Attackのみ使用 ---
+	// 発射間隔
+	UPROPERTY(EditAnywhere,Category="Attack")
+	float FireInterval = 0.f;
+	
+	// 発射までの待ち時間
+	UPROPERTY(EditAnywhere,Category="Attack")
+	float FireDelay = 0.f;
+	
+	// プレイヤーの前方　かつ　この距離内にいるときだけ発射
+	UPROPERTY(EditAnywhere,Category="Attack")
+	float MaxFireDistance = 10000.f;
+	
+	// true：プレイヤーを狙う　/ false：FireDirectionへ撃つ
+	UPROPERTY(EditAnywhere,Category="Attack")
+	bool bAimAtPlayer = true;
+	
+	// 一定方向に発射するときの向き。
+	UPROPERTY(EditAnywhere,Category="Attack")
+	FVector FireDirection = FVector(-1.f,0.f,0.f);
+	
+	
 	// ボスの場合のみ使用する弱点パーツ一覧
 	UPROPERTY(EditAnywhere,Category="Boss")
 	TArray<FBossPartInfo> Parts;

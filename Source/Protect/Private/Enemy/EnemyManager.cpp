@@ -2,6 +2,7 @@
 
 #include "Enemy/Boss/EnemyObject_Boss.h"
 #include "Enemy/Boss/BossWeakPoint.h"
+#include "Enemy/Types/EnemyObject_Attack.h"
 #include "DrawDebugHelpers.h"
 #include "GameFramework/PlayerController.h"
 
@@ -12,13 +13,6 @@ void UEnemyManager::Init(UWorld* InWorld, const TArray<FEnemyPhase>& InPhases)
 	Phases = InPhases;
 }
 
-/**
-*	更新処理
-*		プレイヤのX座標に応じて、フェーズを開始する
-*			(開始済のものは、無視する)
-* 
-*		敵1体分の更新も行う		
-*/
 void UEnemyManager::Update(float DeltaTime, const FVector& PlayerPos,const FVector& PlayerCameraPos)
 {
 	// フェーズ発動
@@ -56,8 +50,8 @@ void UEnemyManager::Update(float DeltaTime, const FVector& PlayerPos,const FVect
 			
 			// 発射エフェクト
 			
-			// 発射した瞬間のプレイヤー位置を狙う
-			const FVector Dir = (PlayerPos - Origin).GetSafeNormal();
+			// 発射する方向の決定
+			const FVector Dir = Enemy->GetFireDirection(PlayerPos);
 			EnemyBullets->Fire(Origin, Dir, EnemyBulletSpeed, EnemyBulletLifeTime);
 		}
 	}
@@ -109,6 +103,12 @@ void UEnemyManager::TriggerPhase(FEnemyPhase& Phase)
 		UEnemyObject* Enemy = SpawnEnemy(Info.EnemyClass,Info.VisualClass,Info.SpawnPosition,Info.Radius,Info.Hp);
 		if (!Enemy)continue;
 		
+		if (UEnemyObject_Attack* Attacker = Cast<UEnemyObject_Attack>(Enemy))
+		{
+			Attacker->SetupFire(Info.FireInterval,Info.FireDelay,Info.MaxFireDistance);
+			Attacker->SetupAim(Info.bAimAtPlayer,Info.FireDirection);
+		}
+		
 		// ボスなら弱点パーツを本体の直後に生成して紐づける
 		if (UEnemyObject_Boss* Boss = Cast<UEnemyObject_Boss>(Enemy))
 		{
@@ -146,10 +146,6 @@ UEnemyObject* UEnemyManager::SpawnEnemy(TSubclassOf<UEnemyObject>EnemyClass,TSub
 	return Enemy;
 }
 
-/**
- *	ワールド座標が画面の外にあるか
- *		FOVの変化(加速時)や画面の比率に影響されないよう、実際のカメラ画面座標に変換して判定
- */
 bool UEnemyManager::IsOffScreen(const FVector& WorldPos) const
 {
 	APlayerController* PC = World.IsValid() ? World->GetFirstPlayerController() : nullptr;

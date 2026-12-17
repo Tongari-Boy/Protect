@@ -2,10 +2,15 @@
 
 #include "CoreMinimal.h"
 #include "Enemy/EnemyObject.h"
+
 #include "BossWeakPoint.generated.h"
 
 class UEnemyObject_Boss;
 
+
+/**
+ *	ボスエネミーの周りにある弱点
+ */
 UCLASS()
 class PROTECT_API UBossWeakPoint : public UEnemyObject
 {
@@ -15,7 +20,7 @@ public:
 	// 親(ボス本体)と、本体から見た相対位置を設定する
 	void SetupPart(UEnemyObject_Boss* InParent, const FVector& InLocalOffset);
 
-	virtual void Update(float DeltaTime, const FVector& PlayerPos,const FVector& PlayerCameraPos) override;
+	virtual void Update(const float DeltaTime, const FVector& PlayerPos,const FVector& PlayerCameraPos) override;
 	
 	// 発射設定。Intervalが0以下なら撃たない
 	void SetupFire(float InInterval, float InInitialDelay, float InMaxDistance);

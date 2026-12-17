@@ -7,6 +7,7 @@
 
 class UBossWeakPoint;
 
+
 /**
  *	ボスエネミーの本体クラス
  */
